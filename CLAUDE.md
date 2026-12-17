@@ -14,9 +14,19 @@ This is a Home Assistant custom integration (`nats_io`) that bridges Home Assist
 - `tests/nats_io/conftest.py` — shared test fixtures
 - `tests/nats_io/test_config_flow.py` — config flow tests
 - `tests/nats_io/test_live.py` — live tests against a real broker (skipped unless `NATS_LIVE=1`)
-- `docker-compose.yml` — local NATS broker for the live tests
+- `tests/requirements.txt` — pinned test dependencies (Renovate keeps them current)
+- `docker-compose.yml` — NATS broker for the live tests (local and CI)
+- `.github/workflows/tests.yaml` — unit + live tests on every PR and push to `main`
+- `.github/workflows/validate.yaml` — HACS and hassfest validation
+- `.github/workflows/trivy.yaml` — weekly vulnerability scan (requirements + test image) to code scanning
+- `renovate.json` — weekly dependency update PRs; OSV security PRs outside the schedule
 
 ## Development
+
+**Install test dependencies:**
+```bash
+pip install -r tests/requirements.txt $(jq -r '.requirements[]' custom_components/nats_io/manifest.json)
+```
 
 **Run tests:**
 ```bash
@@ -27,6 +37,7 @@ Tests use `pytest-asyncio` in auto mode (`asyncio_mode = auto` in `pytest.ini`).
 ```bash
 docker compose up -d && NATS_LIVE=1 pytest tests/
 ```
+CI runs the live tests too, so they must pass before merging.
 
 **Deploy to HA instance:**
 ```bash
@@ -64,14 +75,20 @@ Follow standard Home Assistant integration patterns:
 - Use `drain()` (not `close()`) to shut down the NATS connection gracefully.
 - Keep imports ordered: stdlib → third-party → homeassistant → local.
 
+## Git workflow
+
+`main` is protected by a ruleset: no direct pushes, force pushes or deletion; every change goes through a PR, squash-merge only, and `pytest`, `validate-hassfest` and `validate-hacs` must pass. Work on a branch, push it, open a PR. Merged branches are deleted automatically.
+
 ## Versioning
 
-Before every commit, bump the `version` field in `custom_components/nats_io/manifest.json` following [semver](https://semver.org/):
+When a change touches `custom_components/`, bump the `version` field in `custom_components/nats_io/manifest.json` following [semver](https://semver.org/):
 - **Patch** (`0.0.x`) — bug fixes, internal refactors with no behaviour change
 - **Minor** (`0.x.0`) — new features or subjects, backwards-compatible
 - **Major** (`x.0.0`) — breaking changes to message contracts or config
 
-Propose the version increment and confirm with the user before committing. After the commit, attach a git tag in the format `vX.Y.Z` to that commit.
+Propose the version increment and confirm with the user before committing. CI-, test- or docs-only changes get no bump.
+
+After the PR is squash-merged, tag the **merge commit on `main`** (not the branch commit) as `vX.Y.Z`, push the tag, and create a GitHub release from it marked Latest: HACS offers the latest release, not the newest tag.
 
 ## README
 
