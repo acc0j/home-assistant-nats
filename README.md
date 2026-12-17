@@ -208,5 +208,5 @@ docker compose down
 
 ### Dependency maintenance
 
-- **Renovate** (`renovate.json`, via the Renovate GitHub App) opens update PRs every Friday morning for `manifest.json` requirements, the Docker Compose test image and GitHub Actions. Nothing is auto-merged. To run it manually, tick a checkbox in the *Dependency Dashboard* issue Renovate keeps in the repo: it creates that update's PR immediately, outside the schedule, or triggers a fresh run.
+- **Renovate** (`renovate.json`, via the Renovate GitHub App) opens update PRs every Friday morning for `manifest.json` requirements, the Docker Compose test image and GitHub Actions. Security fixes (checked against the OSV vulnerability database) get a PR on its next run, outside the Friday schedule. Nothing is auto-merged. To run it manually, tick a checkbox in the *Dependency Dashboard* issue Renovate keeps in the repo: it creates that update's PR immediately, outside the schedule, or triggers a fresh run.
 - **Trivy** (`.github/workflows/trivy.yaml`) scans the Python requirements and the NATS test image every Friday morning and reports findings in the repository's *Security → Code scanning* tab. Run it manually from *Actions → Trivy → Run workflow*.
