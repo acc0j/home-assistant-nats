@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "schedule": ["* 0-5 * * 5"],
+  "timezone": "Europe/Brussels",
+  "labels": ["dependencies"]
+}
