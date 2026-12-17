@@ -1,8 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
-  "schedule": ["* 0-5 * * 5"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "schedule": [
+    "* 0-5 * * 5"
+  ],
   "timezone": "Europe/Brussels",
-  "labels": ["dependencies"],
-  "osvVulnerabilityAlerts": true
+  "labels": [
+    "dependencies"
+  ],
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Validators are meant to track their branch (HACS/HA guidance); pinning would mean a PR per upstream commit",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "hacs/action",
+        "home-assistant/actions"
+      ],
+      "pinDigests": false
+    }
+  ]
 }
