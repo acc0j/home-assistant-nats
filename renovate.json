@@ -5,7 +5,7 @@
     "helpers:pinGitHubActionDigests"
   ],
   "schedule": [
-    "* 0-5 * * 5"
+    "* * * * 5"
   ],
   "timezone": "Europe/Brussels",
   "labels": [
@@ -23,6 +23,20 @@
         "home-assistant/actions"
       ],
       "pinDigests": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Latest-Python test run in tests.yaml; the HA Python entry is bumped by hand",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/tests\\.yaml$/"
+      ],
+      "matchStrings": [
+        "\"(?<currentValue>[\\d.]+)\" # renovate: latest-python"
+      ],
+      "depNameTemplate": "python",
+      "datasourceTemplate": "python-version"
     }
   ]
 }

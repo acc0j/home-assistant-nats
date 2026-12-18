@@ -16,7 +16,7 @@ This is a Home Assistant custom integration (`nats_io`) that bridges Home Assist
 - `tests/nats_io/test_live.py` — live tests against a real broker (skipped unless `NATS_LIVE=1`)
 - `tests/requirements.txt` — pinned test dependencies (Renovate keeps them current)
 - `docker-compose.yml` — NATS broker for the live tests (local and CI)
-- `.github/workflows/tests.yaml` — unit + live tests on every PR and push to `main`
+- `.github/workflows/tests.yaml` — unit + live tests on every PR and push to `main`, on HA's Python (manual bump) and latest Python (Renovate); a `pytest` gate job is the required check
 - `.github/workflows/validate.yaml` — HACS and hassfest validation
 - `.github/workflows/trivy.yaml` — weekly vulnerability scan (requirements + test image) to code scanning
 - `renovate.json` — weekly dependency update PRs; OSV security PRs outside the schedule
