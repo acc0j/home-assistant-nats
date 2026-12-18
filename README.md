@@ -208,9 +208,9 @@ docker compose down
 
 ### Continuous integration
 
-The *Tests* workflow (`.github/workflows/tests.yaml`) runs the unit and live tests on every pull request and every push to `main`, with the NATS broker from `docker-compose.yml`.
+The *Tests* workflow (`.github/workflows/tests.yaml`) runs the unit and live tests on every pull request and every push to `main`, with the NATS broker from `docker-compose.yml`. It runs them twice: on the Python version Home Assistant uses (bumped by hand when Home Assistant moves) and on the latest Python (kept current by Renovate). Both runs must pass.
 
 ### Dependency maintenance
 
-- **Renovate** (`renovate.json`, via the Renovate GitHub App) opens update PRs every Friday morning for `manifest.json` requirements, the test requirements in `tests/requirements.txt`, the Docker Compose test image and GitHub Actions. Security fixes (checked against the OSV vulnerability database) get a PR on its next run, outside the Friday schedule. Nothing is auto-merged. To run it manually, tick a checkbox in the *Dependency Dashboard* issue Renovate keeps in the repo: it creates that update's PR immediately, outside the schedule, or triggers a fresh run.
+- **Renovate** (`renovate.json`, via the Renovate GitHub App) opens update PRs on Fridays for `manifest.json` requirements, the test requirements in `tests/requirements.txt`, the Docker Compose test image and GitHub Actions. Security fixes (checked against the OSV vulnerability database) get a PR on its next run, outside the Friday schedule. Nothing is auto-merged. To run it manually, tick a checkbox in the *Dependency Dashboard* issue Renovate keeps in the repo: it creates that update's PR immediately, outside the schedule, or triggers a fresh run.
 - **Trivy** (`.github/workflows/trivy.yaml`) scans the Python requirements and the NATS test image every Friday morning and reports findings in the repository's *Security → Code scanning* tab. Run it manually from *Actions → Trivy → Run workflow*.

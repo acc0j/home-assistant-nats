@@ -9,8 +9,15 @@ on:
 permissions: {}
 
 jobs:
-  pytest:
+  test:
+    name: pytest (${{ matrix.python }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python:
+          - "3.14" # Home Assistant's Python: bump by hand when HA moves (.python-version in home-assistant/core)
+          - "3.15" # renovate: latest-python
     permissions:
       contents: read
     steps:
@@ -18,7 +25,7 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.15"
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: |
             tests/requirements.txt
@@ -36,3 +43,11 @@ jobs:
         run: pytest tests/
         env:
           NATS_LIVE: "1"
+
+  # The ruleset requires a check named "pytest"; this gate stays stable as matrix versions change.
+  pytest:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success
